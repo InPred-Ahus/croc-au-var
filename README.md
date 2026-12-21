@@ -1,6 +1,6 @@
-# CR_variants
+# decovar (*De*tect *co*ntamination via *var*iant intersection)
 
-Detect cross-sample contamination in sequencing runs by cross-referencing rare germline-database (GL_DB) variants between samples.
+Detect cross-sample contamination in sequencing runs by intersecting rare germline-database (GL_DB) variants between samples.
 
 ## Why germline variants
 
@@ -49,7 +49,7 @@ With `--anonym`, every sample ID in the shared outputs — figure axes, table co
 Requires Python ≥ 3.12 and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-cd CR_variants
+cd decovar
 uv sync
 ```
 
@@ -69,19 +69,19 @@ A self-contained Apptainer image embeds all dependencies and requires no install
 
 ```bash
 # Build (requires internet; do this outside TSD)
-apptainer build cr_variants.sif container/cr_variants.def
+apptainer build decovar.sif container/decovar.def
 
 # Run
 apptainer run                    \
     -B /path/to/tsoppi_run:/data \
-    cr_variants.sif              \
+    decovar.sif                  \
     --TSOPPI_folder /data        \
     --alias "Cohort_001"         \
     --RNA                        \
     --output_dir /tmp/output
 ```
 
-Transfer the resulting `cr_variants.sif` (~200 MB) to offline systems via your institution's import portal.
+Transfer the resulting `decovar.sif` (~200 MB) to offline systems via your institution's import portal.
 
 ## Usage
 
