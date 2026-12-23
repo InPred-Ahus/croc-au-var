@@ -32,55 +32,55 @@ jobs:
     - name: Run unit tests
       run: uv run pytest tests/ -v
 
-    - name: Run cross_reference_GL_DB.py - Basic example
+    - name: Run croc-au-var.py - Basic example
       run: |
-        mkdir -p TEST/cr_variants_test_basic                                         ;
-        uv run cross_reference_GL_DB.py                                              \
+        mkdir -p TEST/croc-au-var_test_basic                                         ;
+        uv run croc-au-var.py                                                        \
           --TSOPPI_folder data/TSO500_postprocessing/251211_NB552811_0117_AHTJM2BGYX \
           --alias "Test_Run_Basic"                                                   \
-          --output_dir TEST/cr_variants_test_basic
+          --output_dir TEST/croc-au-var_test_basic
 
 
     - name: Run with custom VAF threshold
       run: |
-        mkdir -p TEST/cr_variants_test_vaf                                           ;
-        uv run cross_reference_GL_DB.py                                              \
+        mkdir -p TEST/croc-au-var_test_vaf                                           ;
+        uv run croc-au-var.py                                                        \
           --TSOPPI_folder data/TSO500_postprocessing/251211_NB552811_0117_AHTJM2BGYX \
           --alias "Test_Run_Custom_VAF"                                              \
           --VAF_th 0.001                                                             \
-          --output_dir TEST/cr_variants_test_vaf
+          --output_dir TEST/croc-au-var_test_vaf
 
 
     - name: Run with --tmp flag for per-sample tables
       run: |
-        uv run cross_reference_GL_DB.py                                              \
+        uv run croc-au-var.py                                                        \
           --TSOPPI_folder data/TSO500_postprocessing/251211_NB552811_0117_AHTJM2BGYX \
           --alias "Test_Run_Tmp"                                                     \
-          --output_dir TEST/cr_variants_test_tmp                                     \
+          --output_dir TEST/croc-au-var_test_tmp                                     \
           --tmp
 
     - name: Run with --RNA flag for per-sample tables
       run: |
-        uv run cross_reference_GL_DB.py                                              \
+        uv run croc-au-var.py                                                        \
           --TSOPPI_folder data/TSO500_postprocessing/251211_NB552811_0117_AHTJM2BGYX \
           --alias "Test_Run_RNA"                                                     \
-          --output_dir TEST/cr_variants_test_rna                                     \
+          --output_dir TEST/croc-au-var_test_rna                                     \
           --RNA
 
     - name: Run with --anonym flag
       run: |
-        uv run cross_reference_GL_DB.py                                              \
+        uv run croc-au-var.py                                                        \
           --TSOPPI_folder data/TSO500_postprocessing/251211_NB552811_0117_AHTJM2BGYX \
           --alias "Test_Run_Anonym"                                                  \
-          --output_dir TEST/cr_variants_test_anonym                                  \
+          --output_dir TEST/croc-au-var_test_anonym                                  \
           --anonym
 
     - name: Run with --anonym and --RNA flags
       run: |
-        uv run cross_reference_GL_DB.py                                              \
+        uv run croc-au-var.py                                                        \
           --TSOPPI_folder data/TSO500_postprocessing/251211_NB552811_0117_AHTJM2BGYX \
           --alias "Test_Run_Anonym"                                                  \
-          --output_dir TEST/cr_variants_test_anonym                                  \
+          --output_dir TEST/croc-au-var_test_anonym                                  \
           --RNA                                                                      \
           --anonym
 
@@ -91,6 +91,6 @@ jobs:
       uses: actions/upload-artifact@v4
       if: always()
       with:
-        name: cr_variants-test-outputs
+        name: croc-au-var-test-outputs
         path: TEST/
         retention-days: 7

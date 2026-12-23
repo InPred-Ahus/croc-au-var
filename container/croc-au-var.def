@@ -2,10 +2,10 @@ BootStrap: docker
 From: python:3.12-slim
 
 %labels
-    org.opencontainers.image.title       "CR_variants"
+    org.opencontainers.image.title       "croc-au-var"
     org.opencontainers.image.description "Cross-reference GL_DB variants across TSOPPI samples for contamination detection"
     org.opencontainers.image.version     "1.0"
-    org.opencontainers.image.authors     "CR_variants contributors"
+    org.opencontainers.image.authors     "croc-au-var contributors"
 
 %environment
     export PYTHONUNBUFFERED=1
@@ -23,18 +23,18 @@ From: python:3.12-slim
     mv /root/.local/bin/uvx /usr/local/bin/uvx
 
     # Create application directory
-    mkdir -p /opt/cr_variants
-    cd /opt/cr_variants
+    mkdir -p /opt/croc-au-var
+    cd /opt/croc-au-var
 
     # Install dependencies via uv directly to system Python
     uv pip install --system --no-cache .
 
 %files
     # Bundle application code and dependencies lock file into the container
-    cross_reference_GL_DB.py /opt/cr_variants/
-    data/ /opt/cr_variants/data/
-    pyproject.toml /opt/cr_variants/
-    uv.lock /opt/cr_variants/
+    croc-au-var.py /opt/croc-au-var/
+    data/ /opt/croc-au-var/data/
+    pyproject.toml /opt/croc-au-var/
+    uv.lock /opt/croc-au-var/
 
 %test
     # Smoke test: verify dependencies and basic functionality
@@ -42,11 +42,11 @@ From: python:3.12-slim
 
 %runscript
     # Execute the script with system Python
-    cd /opt/cr_variants && exec python cross_reference_GL_DB.py "$@"
+    cd /opt/croc-au-var && exec python croc-au-var.py "$@"
 
 %help
     ========================================================================
-    CR_variants: Cross-reference GL_DB variants across TSOPPI samples
+    croc-au-var: Cross-reference GL_DB variants across TSOPPI samples
     ========================================================================
 
     A containerized tool for identifying shared rare (GL_DB) germline-database 
@@ -56,26 +56,26 @@ From: python:3.12-slim
     USAGE EXAMPLES:
 
     1. Basic run with default parameters (VAF threshold = 0.0005):
-       apptainer run cr_variants.sif \
+       apptainer run croc-au-var.sif \
            --TSOPPI_folder /path/to/251211_NB552811_0117_AHTJM2BGYX
 
     2. Custom output directory:
-       apptainer run cr_variants.sif \
+       apptainer run croc-au-var.sif \
            --TSOPPI_folder /path/to/run \
            --output_dir ./results
 
     3. Stricter VAF threshold and per-sample tables:
-       apptainer run cr_variants.sif \
+       apptainer run croc-au-var.sif \
            --TSOPPI_folder /path/to/run \
            --VAF_th 0.001 \
            --output_dir ./results \
            --tmp
 
     4. Interactive shell:
-       apptainer shell cr_variants.sif
+       apptainer shell croc-au-var.sif
 
     5. Bind additional host directories (e.g., in HPC/TSD environments):
-       apptainer run -B /tsd/p<project>/data:/mnt/data cr_variants.sif \
+       apptainer run -B /tsd/p<project>/data:/mnt/data croc-au-var.sif \
            --TSOPPI_folder /mnt/data/TSO500_run
 
     PARAMETERS:
@@ -93,4 +93,4 @@ From: python:3.12-slim
     - {sample}_GL_DB_filtered_variants.tsv      Per-sample tables (with --tmp)
 
     For full documentation, visit the repository README or run:
-    apptainer run cr_variants.sif --help
+    apptainer run croc-au-var.sif --help
