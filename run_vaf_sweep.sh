@@ -5,8 +5,6 @@
 set -e  # Exit on any error
 
 TSOPPI_FOLDER="data/TSO500_postprocessing/251211_NB552811_0117_AHTJM2BGYX"
-VAF_THRESHOLDS=(0.02 0.05 0.15 0.2 0.25)
-
 echo "Starting VAF threshold sweep..."
 echo
 
@@ -17,7 +15,7 @@ for VAF_TH in "${VAF_THRESHOLDS[@]}"; do
     echo "Running with VAF_th = $VAF_TH"
     mkdir -p "$OUTPUT_DIR"
     
-    uv run cross_reference_GL_DB.py      \
+    uv run croc-au-var.py                \
         --TSOPPI_folder "$TSOPPI_FOLDER" \
         --alias "$ALIAS"                 \
         --output_dir "$OUTPUT_DIR"       \
