@@ -51,6 +51,7 @@ Derived expectations
     {(V1, A), (V3, A), (V4, B)}
 """
 
+import importlib.util
 import sys
 from pathlib import Path
 
@@ -60,7 +61,18 @@ import pytest
 # Allow import from the project root (no package install required)
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from cross_reference_GL_DB import (
+# The script file name contains a hyphen (`croc-au-var.py`), which cannot be used
+# in an `import` statement. Load it by path and register it under a valid module
+# name so the symbols can be imported normally below. Registration must happen
+# before execution so dataclasses and module-level frame inspection work.
+_SCRIPT_PATH = Path(__file__).parent.parent / "croc-au-var.py"
+_spec = importlib.util.spec_from_file_location("croc_au_var", _SCRIPT_PATH)
+assert _spec is not None and _spec.loader is not None, _SCRIPT_PATH
+croc_au_var = importlib.util.module_from_spec(_spec)
+sys.modules[_spec.name] = croc_au_var
+_spec.loader.exec_module(croc_au_var)
+
+from croc_au_var import (
     _VARIANT_COLS,
     _XREF_COLS,
     build_anonymisation_map,
